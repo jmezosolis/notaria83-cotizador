@@ -109,6 +109,7 @@ $("flead").onsubmit=e=>{
   if(!ok)return;
   $("desglose").classList.remove("blur");$("desglose").removeAttribute("aria-hidden");
   $("flead").hidden=true;$("share").hidden=false;
+  if(window.Leads)Leads.save({origen:"cotizador",nombre:$("nom").value.trim(),telefono:$("tel").value.replace(/\D/g,""),correo:$("mail").value.trim(),tramite:ACTOS[acto].nombre,monto:Math.round(lineas.reduce((s,l)=>s+l[1],0)),mensaje:"Solicitó cotización en línea"});
   $("msg-ok").textContent="Gracias. Puede enviar esta cotización a la notaría o compartirla.";
 };
 $("wa").onclick=()=>open(`https://wa.me/${CONFIG.notaria.whatsapp}?text=${encodeURIComponent(textoCotizacion()+leadTxt())}`,"_blank","noopener");

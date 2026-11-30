@@ -11,7 +11,8 @@ window.CONFIG = {
   notaria: {
     nombre: "Notaría 83 Méndez Lara & Asociados",
     marca: { numero: "83", linea1: "NOTARÍA", linea2: "MÉNDEZ LARA", linea3: "& ASOCIADOS" },
-    logoImagen: "",                    // ruta opcional, ej. "assets/logo.png" (si se pone, reemplaza la marca en texto)
+    logoImagen: "",                    // ruta opcional, ej. "assets/logo-blanco.png" (reemplaza el número "83")
+    logoConTexto: true,                // true = mostrar el texto de la marca junto al logo
     descripcion: "Notaría Pública 83. Asesoría y servicios notariales con certeza jurídica.",
     whatsapp: "529991227022",          // país + número, sin +  (celular)
     correo: "Roger.mendez@notaria83mid.mx",
@@ -31,7 +32,9 @@ window.CONFIG = {
     primario3: "#050505",   // pie de página
     acento:    "#8c8c8c",   // líneas, etiquetas, selección
     claro:     "#e8e8e8",   // texto claro sobre fondo oscuro
-    fondo:     "#f5f5f5"
+    fondo:     "#f5f5f5",
+    destello:  "#2e2e2e",   // brillo de degradados
+    tinte:     "#ececec"    // fondo claro de íconos y selección
   },
 
   /* ---------- Textos del cotizador ---------- */
@@ -43,6 +46,12 @@ window.CONFIG = {
 
   /* ---------- Trámites visibles (quitar o reordenar) ---------- */
   actosActivos: ["compraventa", "donacion", "testamento", "poder"],
+
+  /* ---------- Módulos PREMIUM ---------- */
+  premium: {
+    asistente: { nombre: "Asistente IA", bienvenida: "" },   // simulado; bienvenida vacía = texto por defecto
+    panel: { pin: "1234" }                                    // DEMO: cambiar. En producción: inicio de sesión real
+  },
 
   /* ---------- Sitio (sitio.html y blog.html) ----------
      Todo el contenido de abajo es DE EJEMPLO: reemplazar por el real

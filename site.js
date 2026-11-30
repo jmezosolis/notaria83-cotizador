@@ -20,17 +20,17 @@ const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
 
 /* Encabezado */
 $("hdr").innerHTML=`<a class="logo brand" href="sitio.html" id="brand-top"></a>
-<nav id="nav"><a href="${base}#nosotros">NOSOTROS</a><a href="${base}#servicios">SERVICIOS</a><a href="blog.html">BLOG</a><a href="${base}#contacto">CONTACTO</a><a class="cta-n" href="index.html">COTIZADOR</a></nav>
+<nav id="nav"><a href="${base}#nosotros">NOSOTROS</a><a href="${base}#servicios">SERVICIOS</a><a href="#" data-asistente>ASISTENTE IA</a><a href="blog.html">BLOG</a><a href="${base}#contacto">CONTACTO</a><a class="cta-n" href="index.html">COTIZADOR</a></nav>
 <button class="burger" id="burger" aria-label="Menú">☰</button>`;
 $("brand-top").innerHTML=brandHTML(false);$("brand-top").setAttribute("aria-label",N.nombre);
 $("burger").onclick=()=>$("nav").classList.toggle("open");
 $("nav").onclick=e=>{if(e.target.tagName==="A")$("nav").classList.remove("open")};
 
 /* Pie */
-$("pie").innerHTML=`<span>© ${new Date().getFullYear()} ${N.nombre}. Todos los derechos reservados.</span><span><a href="index.html">Cotizador en línea</a> · <a href="blog.html">Blog</a> · <a href="${N.avisoPrivacidad}">Aviso de privacidad</a></span>`;
+$("pie").innerHTML=`<span>© ${new Date().getFullYear()} ${N.nombre}. Todos los derechos reservados.</span><span><a href="index.html">Cotizador en línea</a> · <a href="blog.html">Blog</a> · <a href="panel.html">Panel</a> · <a href="${N.avisoPrivacidad}">Aviso de privacidad</a></span>`;
 
 /* Chat y botón subir */
-$("chat-root").innerHTML=`<aside class="chat" id="chat"><div class="hd"><span>${N.marca.linea1} ${N.marca.numero}</span><button id="chat-x" aria-label="Cerrar">✕</button></div><div class="m">${S.mensajeChat}</div><a class="o" id="wa" target="_blank" rel="noopener">Abrir chat</a></aside>
+$("chat-root").innerHTML=`<aside class="chat" id="chat"><div class="hd"><span>${N.nombre}</span><button id="chat-x" aria-label="Cerrar">✕</button></div><div class="m">${S.mensajeChat}</div><a class="o" id="wa" target="_blank" rel="noopener">Abrir chat</a></aside>
 <a class="wa-fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.8 2.1 1.2 1.1 2.2 1.400 2.500 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.100.200.100.800-.1 1.400z"/></svg></a>`;
 const wl="https://wa.me/"+N.whatsapp+"?text="+encodeURIComponent("Hola, quisiera información sobre un trámite notarial.");
 $("wa").href=wl;$("fab").href=wl;
@@ -123,6 +123,7 @@ $("fc").onsubmit=e=>{
   if(+$("cr").value!==a+b)er("cr","Confirme que no es un robot para continuar.");
   if(!$("cv").checked)er("cv","Debe aceptar el aviso de privacidad para continuar.");
   if(!ok)return;
+  if(window.Leads)Leads.save({origen:"formulario de contacto",nombre:$("cn").value.trim(),telefono:$("ct").value.replace(/\D/g,""),correo:$("cm").value.trim(),tramite:"",monto:0,mensaje:$("cq").value.trim()});
   const msg=`Solicitud de contacto\nNombre: ${$("cn").value}\nCorreo: ${$("cm").value}\nTeléfono: ${$("ct").value}\n\n${$("cq").value}`;
   open("https://wa.me/"+N.whatsapp+"?text="+encodeURIComponent(msg),"_blank","noopener");
   $("cok").innerHTML=`Se abrió WhatsApp con su mensaje. ¿Prefiere correo? <a href="mailto:${N.correo}?subject=${encodeURIComponent("Contacto desde el sitio")}&body=${encodeURIComponent(msg)}" style="text-decoration:underline">Enviar por correo</a>.`;
